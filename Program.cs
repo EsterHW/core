@@ -1,4 +1,3 @@
-
 using core.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,15 +8,18 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// ⬇️ הראשון — עוטף את כל מה שאחריו
+app.UseErrorHandling();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-app.UseMiddleware<ExceptionMiddleware>();   // הכי חיצוני
-app.UseMiddleware<StoryClosedMiddleware>(); // פנימי
+// ⬇️ היו קיימים — עכשיו פנימיים יותר
 
+app.UseMiddleware<StoryClosedMiddleware>();
 
 app.MapControllers();
 app.MapGet("/", () => "Hello World!");
