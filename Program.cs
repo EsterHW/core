@@ -15,7 +15,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<ExceptionMiddleware>();   // הכי חיצוני
+app.UseMiddleware<StoryClosedMiddleware>(); // פנימי
+
 
 app.MapControllers();
 app.MapGet("/", () => "Hello World!");

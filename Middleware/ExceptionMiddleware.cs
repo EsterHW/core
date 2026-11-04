@@ -16,30 +16,35 @@ namespace core.Middlewares
             _logger = logger;
         }
 
-        public async Task InvokeAsync(HttpContext context)
+      public async Task InvokeAsync(HttpContext context)
+{
+    try
+    {
+        await _next(context);
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "An unexpected error occurred.");
+
+        // אם התגובה כבר החלה להישלח ללקוח - אי אפשר לשנות שום דבר בה
+        if (context.Response.HasStarted)
         {
-            try
-            {
-                await _next(context);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "An unexpected error occurred.");
-
-                context.Response.StatusCode =
-                    StatusCodes.Status500InternalServerError;
-
-                context.Response.ContentType = "application/json";
-
-                var response = new
-                {
-                    statusCode = context.Response.StatusCode,
-                    message = "An unexpected server error occurred."
-                };
-
-                await context.Response.WriteAsync(
-                    JsonSerializer.Serialize(response));
-            }
+            _logger.LogWarning("Response already started; cannot write error JSON.");
+            throw; // חובה! השארת ה-exception מאפשרת ל-Kestrel לסגור את החיבור
         }
+
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        context.Response.ContentType = "application/json";
+
+        var response = new
+        {
+            statusCode = context.Response.StatusCode,
+            message = "An unexpected server error occurred."
+        };
+
+        await context.Response.WriteAsync(JsonSerializer.Serialize(response));
+    }
+}
+
     }
 }
