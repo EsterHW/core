@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תכשיטים</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>תכשיטים</h1>
+
+        <!-- הוספת תכשיט -->
+        <section class="card">
+            <h2>הוספת תכשיט</h2>
+            <form action="javascript:void(0);" onsubmit="addItem()">
+                <label for="add-price">מחיר</label>
+                <input type="number" id="add-price" min="0" step="1" placeholder="[מחיר]" required>
+
+                <label for="add-summary">תיאור</label>
+                <input type="text" id="add-summary" placeholder="[תיאור]" required>
+
+                <input type="submit" value="הוספה">
+            </form>
+        </section>
+
+        <!-- עריכת תכשיט -->
+        <section class="card" id="editForm">
+            <h2>עריכת תכשיט</h2>
+            <form action="javascript:void(0);" onsubmit="updateItem()">
+                <input type="hidden" id="edit-id">
+
+                <label for="edit-price">מחיר</label>
+                <input type="number" id="edit-price" min="0" step="1" required>
+
+                <label for="edit-summary">תיאור</label>
+                <input type="text" id="edit-summary" required>
+
+                <div class="buttons">
+                    <input type="submit" value="שמירה">
+                    <button type="button" class="secondary" onclick="closeInput()">ביטול</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- הודעות שגיאה -->
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <!-- רשימת התכשיטים -->
+        <section class="card">
+            <h2>רשימת התכשיטים</h2>
+            <p id="counter" class="counter"></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>מזהה</th>
+                        <th>מחיר</th>
+                        <th>תיאור</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="jewerlies"></tbody>
+            </table>
+
+            <p id="empty" class="empty" hidden>אין תכשיטים להצגה.</p>
+        </section>
+    </div>
+
+    <script src="js/site.js"></script>
+    <script>
+        getItems();
+    </script>
+</body>
+
+</html>

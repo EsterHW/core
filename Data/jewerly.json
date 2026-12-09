@@ -1,0 +1,27 @@
+[
+    {
+        "Id": 1,
+        "Price": 1500,
+        "Summary": "goldfild"
+    },
+    {
+        "Id": 2,
+        "Price": 5000,
+        "Summary": "gold"
+    },
+    {
+        "Id": 3,
+        "Price": 3000,
+        "Summary": "silver"
+    },
+    {
+        "Id": 4,
+        "Price": 750,
+        "Summary": "ship"
+    },
+    {
+        "Id": 5,
+        "Price": 6000,
+        "Summary": "expensive"
+    }
+]

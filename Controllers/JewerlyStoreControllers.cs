@@ -1,6 +1,7 @@
 
 using Microsoft.AspNetCore.Mvc;
 using core;
+using core.Services;
 
 namespace core.Controllers
 {
@@ -8,39 +9,25 @@ namespace core.Controllers
     [Route("[controller]")]
     public class JewerlyStoreController : ControllerBase
     {
-        // רשימת תכשיטים לדוגמה
-        private static readonly List<JewerlyStore> jewelry = new()
-        {
-            new JewerlyStore
-            {
-                Id = 1,
-                Date = DateOnly.FromDateTime(DateTime.Today),
-                Price = 1500,
-                Summary = "gold"
-            },
-            new JewerlyStore
-            {
-                Id = 2,
-                Date = DateOnly.FromDateTime(DateTime.Today),
-                Price = 800,
-                Summary = "silver"
-            }
-        };
+        private readonly IJewerlyStoreService _service;
 
-        private static int nextId = 3;
+        public JewerlyStoreController(IJewerlyStoreService service)
+        {
+            _service = service;
+        }
 
         // GET - הצגת כל התכשיטים
         [HttpGet]
         public ActionResult<IEnumerable<JewerlyStore>> Get()
         {
-            return Ok(jewelry);
+            return Ok(_service.GetAll());
         }
 
         // GET - הצגת תכשיט לפי מזהה
         [HttpGet("{id:int}")]
         public ActionResult<JewerlyStore> GetById(int id)
         {
-            var item = jewelry.FirstOrDefault(x => x.Id == id);
+            var item = _service.GetById(id);
 
             if (item == null)
                 return NotFound();
@@ -52,13 +39,12 @@ namespace core.Controllers
         [HttpPost]
         public ActionResult<JewerlyStore> Post(JewerlyStore item)
         {
-            item.Id = nextId++;
-            jewelry.Add(item);
+            var created = _service.Add(item);
 
             return CreatedAtAction(
                 nameof(GetById),
-                new { id = item.Id },
-                item
+                new { id = created.Id },
+                created
             );
         }
 
@@ -68,14 +54,10 @@ namespace core.Controllers
             int id,
             JewerlyStore updatedItem)
         {
-            var item = jewelry.FirstOrDefault(x => x.Id == id);
+            var item = _service.Update(id, updatedItem);
 
             if (item == null)
                 return NotFound();
-
-            item.Date = updatedItem.Date;
-            item.Price = updatedItem.Price;
-            item.Summary = updatedItem.Summary;
 
             return Ok(item);
         }
@@ -84,17 +66,12 @@ namespace core.Controllers
         [HttpDelete("{id:int}")]
         public IActionResult Delete(int id)
         {
-            var item = jewelry.FirstOrDefault(x => x.Id == id);
+            var deleted = _service.Delete(id);
 
-            if (item == null)
+            if (!deleted)
                 return NotFound();
-
-            jewelry.Remove(item);
 
             return NoContent();
         }
-
-      
-
     }
 }

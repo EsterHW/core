@@ -11,4 +11,18 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- קובץ הנתונים מועתק לפלט הבנייה, כדי שיהיה קיים כשהאפליקציה רצה -->
+    <Content Update="Data\jewerly.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- KsPizza הוא פרויקט נפרד שיושב בתיקיית core ולא חלק ממנה —
+         מוציאים אותו מקומפילציית core כדי שלא יוכנסו קובצי ה-.cs וה-obj שלו -->
+    <Compile Remove="KsPizza\**" />
+    <Content Remove="KsPizza\**" />
+    <EmbeddedResource Remove="KsPizza\**" />
+    <None Remove="KsPizza\**" />
+  </ItemGroup>
+
 </Project>
