@@ -16,9 +16,25 @@ function showMessage(text, isError = false) {
     }
 }
 
+// מוסיף את כותרת ה-Authorization מכל בקשה
+function authHeaders(extra = {}) {
+    const token = localStorage.getItem('token');
+    return token ? { ...extra, 'Authorization': `Bearer ${token}` } : extra;
+}
+
 // קריאה ל-API עם טיפול אחיד בשגיאות
-async function apiFetch(url, options) {
-    const response = await fetch(url, options);
+async function apiFetch(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: authHeaders(options.headers)
+    });
+
+    // טוקן חסר/פג — חזרה למסך הכניסה
+    if (response.status === 401) {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+        throw new Error('יש להתחבר מחדש.');
+    }
 
     if (!response.ok) {
         let detail = `שגיאת שרת (${response.status})`;

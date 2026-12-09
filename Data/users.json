@@ -1,0 +1,16 @@
+[
+  {
+    "Id": "user-1",
+    "Username": "user1",
+    "PasswordHash": "UXNB1OH4vWQ6cF5Xz0gjgA==.Cyn3akBvFO7coeTsV+w5cINFSDX7Dr3Cph9be2Ecz9M=",
+    "Role": "Admin",
+    "ClearanceLevel": 2
+  },
+  {
+    "Id": "user-2",
+    "Username": "user2",
+    "PasswordHash": "S2UXePQKxMbKAbhcwbHGEg==.Yjh3X9F+YmSTLJ9DC6wFaSfPQxR1Lxpcy6yRTjoi4Is=",
+    "Role": "Employee",
+    "ClearanceLevel": 1
+  }
+]

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כניסה לחנות</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>כניסה לחנות</h1>
+
+        <section class="card">
+            <form action="javascript:void(0);" onsubmit="login()">
+                <label for="username">שם משתמש</label>
+                <input type="text" id="username" autocomplete="username" required>
+
+                <label for="password">סיסמה</label>
+                <input type="password" id="password" autocomplete="current-password" required>
+
+                <input type="submit" value="כניסה">
+            </form>
+        </section>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+    </div>
+
+    <script>
+        async function login() {
+            const message = document.getElementById('message');
+            message.textContent = '';
+
+            const response = await fetch('/Auth/Login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    username: document.getElementById('username').value.trim(),
+                    password: document.getElementById('password').value
+                })
+            });
+
+            if (!response.ok) {
+                message.textContent = 'שם משתמש או סיסמה שגויים.';
+                message.classList.add('error');
+                return;
+            }
+
+            const { token } = await response.json();
+            localStorage.setItem('token', token);
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>
